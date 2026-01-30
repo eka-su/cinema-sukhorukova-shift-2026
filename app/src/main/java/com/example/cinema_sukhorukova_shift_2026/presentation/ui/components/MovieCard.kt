@@ -26,11 +26,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil.ImageLoader
 import coil.compose.AsyncImage
 import com.example.cinema_sukhorukova_shift_2026.domain.entity.Country
 import com.example.cinema_sukhorukova_shift_2026.domain.entity.Movie
 import com.example.cinema_sukhorukova_shift_2026.domain.entity.Person
 import com.example.cinema_sukhorukova_shift_2026.domain.entity.Ratings
+import org.koin.compose.koinInject
+
 @Composable
 fun MovieCard(
     movie: Movie,
@@ -41,6 +44,7 @@ fun MovieCard(
     val cardBackgroundColor = MaterialTheme.colorScheme.surface
     val cardTextColor = MaterialTheme.colorScheme.onSurface
     val cardSubTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val imageLoader: ImageLoader = koinInject()
 
     Card(
         modifier = Modifier
@@ -57,8 +61,8 @@ fun MovieCard(
                     .height(300.dp)
             ) {
                 AsyncImage(
-                    model = "https://avatars.mds.yandex.net/i?id=382d0ed6ce68aede43fb0fde2464e4f54a7c421e-4476821-images-thumbs&n=13",
-                    //model = movie.img,
+                     model = movie.img,
+                    imageLoader = imageLoader,
                     contentDescription = null,
                     modifier = Modifier
                         .fillMaxSize()

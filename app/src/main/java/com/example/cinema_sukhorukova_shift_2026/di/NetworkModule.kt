@@ -1,8 +1,10 @@
 package com.example.cinema_sukhorukova_shift_2026.di
 
+import coil.ImageLoader
 import com.example.cinema_sukhorukova_shift_2026.data.api.CinemaApi
 import com.example.cinema_sukhorukova_shift_2026.setSslSocketFactory
 import okhttp3.OkHttpClient
+import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -25,5 +27,12 @@ val NetworkModule = module {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(CinemaApi::class.java)
+    }
+
+    single {
+        val unsafeClient: OkHttpClient = get()
+        ImageLoader.Builder(androidContext())
+            .okHttpClient(unsafeClient)
+            .build()
     }
 }

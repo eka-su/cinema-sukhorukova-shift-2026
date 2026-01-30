@@ -15,6 +15,6 @@ fun FilmDto.toMovie(): Movie = Movie(
     ageRating = ageRating,
     genres = genres,
     ratings = userRatings.toRatings(),
-    img = img,
+    img = if (img.startsWith("/")) "https://shift-intensive.ru/api$img" else img,
     country = country.toCountry()
 )
