@@ -2,6 +2,7 @@ package com.example.cinema_sukhorukova_shift_2026.presentation.viewmodel
 
 
 
+import androidx.compose.animation.core.AnimationState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.cinema_sukhorukova_shift_2026.domain.usecase.GetTodayMoviesUseCase
@@ -10,7 +11,8 @@ import kotlinx.coroutines.launch
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import com.example.cinema_sukhorukova_shift_2026.presentation.navigation.api.MainRouter
-
+import com.example.cinema_sukhorukova_shift_2026.presentation.ui.screens.AfishaScreen
+import kotlinx.coroutines.CoroutineExceptionHandler
 
 
 class AfishaViewModel(
@@ -25,16 +27,15 @@ class AfishaViewModel(
         loadMovies()
     }
 
+private val handler = CoroutineExceptionHandler{ _, ex ->
+    _state.value= AfishaScreenState.Error(ex.message ?: "Ошибка")
+}
+
     fun loadMovies() {
         viewModelScope.launch {
             _state.value = AfishaScreenState.Loading
-            runCatching { getTodayMovies() }
-                .onSuccess {
-                    _state.value = AfishaScreenState.Content(it)
-                }
-                .onFailure {
-                    _state.value = AfishaScreenState.Error(it.message ?: "Ошибка")
-                }
+            val  movies = getTodayMovies()
+            _state. value = AfishaScreenState.Content(movies)
         }
     }
 
