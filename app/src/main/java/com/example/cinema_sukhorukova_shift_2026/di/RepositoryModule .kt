@@ -10,10 +10,11 @@ import com.example.cinema_sukhorukova_shift_2026.domain.usecase.GetTodayMoviesUs
 import org.koin.dsl.module
 
 val RepositoryModule = module {
-    single<MovieRepository> { MovieRepositoryImpl(get()) }
-    single<ScheduleRepository> { ScheduleRepositoryImpl(get()) }
-    single { GetTodayMoviesUseCase(get()) }
-    single { GetMovieByIdUseCase(get()) }
-    single { GetMovieScheduleUseCase(get()) }
+    factory<MovieRepository> { MovieRepositoryImpl(get()) }
+    factory<ScheduleRepository> { ScheduleRepositoryImpl(get()) }
+
+    factory { GetTodayMoviesUseCase(get()) }
+    factory { GetMovieByIdUseCase(get()) }
+    factory { GetMovieScheduleUseCase(get()) }
 
 }
