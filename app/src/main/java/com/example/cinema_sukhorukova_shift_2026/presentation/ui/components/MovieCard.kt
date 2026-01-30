@@ -57,7 +57,8 @@ fun MovieCard(
                     .height(300.dp)
             ) {
                 AsyncImage(
-                    model = movie.img,
+                    model = "https://avatars.mds.yandex.net/i?id=382d0ed6ce68aede43fb0fde2464e4f54a7c421e-4476821-images-thumbs&n=13",
+                    //model = movie.img,
                     contentDescription = null,
                     modifier = Modifier
                         .fillMaxSize()
