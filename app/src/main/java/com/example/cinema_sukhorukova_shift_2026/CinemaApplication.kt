@@ -7,6 +7,7 @@ import com.example.cinema_sukhorukova_shift_2026.di.NetworkModule
 import com.example.cinema_sukhorukova_shift_2026.di.RepositoryModule
 import com.example.cinema_sukhorukova_shift_2026.di.ViewModelModule
 import org.koin.android.ext.koin.androidContext
+import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
 
 class CinemaApplication : Application() {
@@ -15,14 +16,13 @@ class CinemaApplication : Application() {
         super.onCreate()
 
         startKoin {
+            androidLogger()
             androidContext(this@CinemaApplication)
             modules(
-                listOf(
                     NetworkModule,
                     RepositoryModule,
                     ViewModelModule,
                     NavigationModule,
-                )
             )
         }
     }

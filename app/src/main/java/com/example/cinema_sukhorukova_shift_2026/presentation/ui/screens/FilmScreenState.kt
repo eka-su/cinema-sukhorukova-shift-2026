@@ -8,7 +8,9 @@ sealed class FilmScreenState {
     data object Loading : FilmScreenState()
     data class Content(
         val movie: Movie,
-        val schedule: List<Schedule>
+        val schedule: List<Schedule>,
+        val selectedDate: String?
     ) : FilmScreenState()
+
     data class Error(val message: String) : FilmScreenState()
 }

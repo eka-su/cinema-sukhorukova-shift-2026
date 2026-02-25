@@ -21,7 +21,6 @@ import androidx.navigation.navArgument
 fun MainScreen() {
     val navController = rememberNavController()
 
-    // передаем navController в holder
     val holder: NavControllerHolder = getKoin().get()
     LaunchedEffect(Unit) {
         holder.navController = navController
