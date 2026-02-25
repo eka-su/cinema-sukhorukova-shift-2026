@@ -16,5 +16,5 @@ val RepositoryModule = module {
     factory { GetTodayMoviesUseCase(get()) }
     factory { GetMovieByIdUseCase(get()) }
     factory { GetMovieScheduleUseCase(get()) }
-
 }
+
